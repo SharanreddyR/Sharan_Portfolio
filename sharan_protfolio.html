@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sharan Reddy | Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #2e59d9;
+      --dark-bg: #121212;
+      --dark-secondary: #1f1f1f;
+      --dark-tertiary: #2d2d2d;
+      --dark-text: #f8f9fa;
+      --dark-text-secondary: #e0e0e0;
+      --light-text: #212529;
+      --light-text-secondary: #495057;
+      --transition-speed: 0.3s;
+    }
+    
+    body {
+      background-color: #f8f9fa;
+      color: var(--light-text);
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+    
+    .dark-mode .navbar, 
+    .dark-mode footer {
+      background-color: var(--dark-secondary) !important;
+    }
+    
+    .dark-mode .card,
+    .dark-mode .form-control,
+    .dark-mode .timeline-content {
+      background-color: var(--dark-secondary);
+      color: var(--dark-text);
+      border-color: #444;
+    }
+    
+    .dark-mode .text-muted {
+      color: var(--dark-text-secondary) !important;
+    }
+    
+    .dark-mode .form-control::placeholder {
+      color: #aaa;
+    }
+    
+    .dark-mode .form-control:focus {
+      background-color: var(--dark-tertiary);
+      color: var(--dark-text);
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+    }
+    
+    .navbar {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: all var(--transition-speed);
+    }
+    
+    .dark-mode .navbar {
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    header {
+      padding: 3rem 0;
+      background: linear-gradient(135deg, rgba(78, 115, 223, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 2rem;
+      transition: all var(--transition-speed);
+    }
+    
+    .dark-mode header {
+      background: linear-gradient(135deg, rgba(78, 115, 223, 0.2) 0%, rgba(18, 18, 18, 0) 100%);
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      padding: 0.5rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+      border-color: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-outline-light {
+      transition: all 0.3s;
+    }
+    
+    .btn-outline-light:hover {
+      transform: translateY(-2px);
+    }
+    
+    section {
+      padding: 2rem 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .card {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      margin-bottom: 1.5rem;
+    }
+    
+    .dark-mode .card {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dark-mode .card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    
+    .skill-badge {
+      display: inline-block;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      margin: 0.3rem;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    
+    .skill-badge:hover {
+      transform: scale(1.05);
+      background-color: var(--secondary-color);
+    }
+    
+    .form-control {
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+    }
+    
+    footer {
+      padding: 2rem 0;
+      margin-top: 3rem;
+      transition: all var(--transition-speed);
+    }
+    
+    .social-icons {
+      margin-top: 1rem;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      margin: 0 0.5rem;
+      transition: all 0.3s;
+    }
+    
+    .social-icons a:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+      text-decoration: none;
+    }
+    
+    .dark-mode-toggle {
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+    
+    .progress {
+      height: 10px;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+    
+    .progress-bar {
+      background-color: var(--primary-color);
+    }
+    
+    /* Animation classes */
+    .animate-fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    
+    .animate-slide-up {
+      animation: slideUp 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Timeline styling */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--primary-color);
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      border: 2px solid white;
+      z-index: 1;
+    }
+    
+    .dark-mode .timeline-item::before {
+      border-color: var(--dark-secondary);
+    }
+    
+    .timeline-content {
+      padding: 1rem;
+      border-radius: 8px;
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header {
+        padding: 2rem 0;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .timeline {
+        padding-left: 1.5rem;
+      }
+      
+      .timeline-item::before {
+        left: -1.5rem;
+      }
+    }
+    
+    /* Validation styles */
+    .is-invalid {
+      border-color: #dc3545 !important;
+    }
+    
+    .invalid-feedback {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    
+    .was-validated .form-control:valid {
+      border-color: #28a745;
+    }
+    
+    .dark-mode .invalid-feedback {
+      color: #ff6b6b;
+    }
+    
+    /* Experience and Certification Cards */
+    .exp-card, .cert-card {
+      transition: all 0.3s;
+      border-left: 4px solid var(--primary-color);
+    }
+    
+    .exp-card:hover, .cert-card:hover {
+      transform: translateX(5px);
+    }
+    
+    .exp-date, .cert-date {
+      font-size: 0.9rem;
+      color: var(--light-text-secondary);
+    }
+    
+    .dark-mode .exp-date, 
+    .dark-mode .cert-date {
+      color: var(--dark-text-secondary);
+    }
+    
+    .company, .institute {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+  </style>
+</head>
+<body class="bg-light text-dark">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand animate__animated animate__fadeInLeft" href="#">
+        <i class="fas fa-code me-2"></i>Sharan Reddy
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto animate__animated animate__fadeInRight">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#experience">Experience</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#certifications">Certifications</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#education">Education</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-light ms-2 dark-mode-toggle" onclick="toggleDarkMode()">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container text-center animate__animated animate__fadeIn" style="padding-top: 5rem;">
+    <h1 class="animate__animated animate__fadeInDown">Sharan Reddy</h1>
+    <p class="lead animate__animated animate__fadeInUp">PHP Full Stack Developer</p>
+    <p class="animate__animated animate__fadeInUp">1.5+ Years Experience | Web, API & App Development | LMS Specialist</p>
+    <div class="mt-4 animate__animated animate__fadeInUp">
+      <a class="btn btn-primary btn-lg me-2" href="assets/files/Sharan_Reddy.pdf" download>
+        <i class="fas fa-download me-2"></i>Download Resume
+      </a>
+      <a class="btn btn-outline-dark btn-lg dark-mode-hide" href="#contact">
+        <i class="fas fa-paper-plane me-2"></i>Contact Me
+      </a>
+      <a class="btn btn-outline-dark btn-lg light-mode-hide" href="#contact">
+        <i class="fas fa-paper-plane me-2"></i>Contact Me
+      </a>
+    </div>
+  </header>
+
+  <section id="about" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-user me-2"></i>About Me</h2>
+          <p>Full Stack Developer at Entrar with 1.5+ years experience in building scalable web and mobile apps using PHP (Laravel, Smarty), MySQL, JavaScript, HTML5, and Bootstrap.</p>
+          <p>Passionate about creating efficient, scalable, and user-friendly applications. I enjoy solving complex problems and continuously learning new technologies to enhance my skill set.</p>
+          <p>Specialized in Learning Management Systems (LMS) development with expertise in creating interactive educational platforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="container mt-5">
+  <div class="row">
+    <div class="col-lg-10 mx-auto">
+      <div class="card p-4 animate-slide-up">
+        <h2 class="mb-4"><i class="fas fa-briefcase me-2"></i>Experience</h2>
+
+        <!-- Entrar Experience -->
+        <div class="exp-card card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Full Stack Developer</h5>
+            <p class="company mb-1">Entrar</p>
+            <p class="exp-date text-muted mb-2">Dec 2023 - Present | 1.8+ years</p>
+            <ul>
+              <li>Developed and maintained scalable web applications using PHP (Laravel, Smarty), MySQL, and JavaScript</li>
+              <li>Implemented RESTful APIs for mobile applications with JWT authentication</li>
+              <li>Optimized database queries improving application performance by 30%</li>
+              <li>Collaborated with cross-functional teams to design and implement new features</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Updated HireCiel Experience -->
+        <div class="exp-card card">
+          <div class="card-body">
+            <h5 class="card-title">PHP Laravel Developer</h5>
+            <p class="company mb-1">HireCiel</p>
+            <p class="exp-date text-muted mb-2">Jun 2023 - Dec 2023 | 6 months</p>
+            <p><strong>About Company:</strong> HireCiel simplifies hiring with smart ATS solutions, offering seamless application management and efficient recruitment for businesses of all sizes.</p>
+            <ul>
+              <li>Worked as a PHP Laravel Developer for 6 months</li>
+              <li>Developed and maintained application modules using PHP, Laravel, HTML, CSS, and Bootstrap</li>
+              <li>Improved UI responsiveness and functionality across various browsers and devices</li>
+              <li>Contributed to bug fixing, testing, and front-end enhancement in a collaborative team environment</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section id="skills" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-code me-2"></i>Skills</h2>
+          <div class="row">
+            <div class="col-md-6">
+              <h5>Frontend</h5>
+              <div class="mb-3">
+                <span class="skill-badge"><i class="fab fa-html5 me-1"></i> HTML5</span>
+                <span class="skill-badge"><i class="fab fa-css3-alt me-1"></i> CSS3</span>
+                <span class="skill-badge"><i class="fab fa-js me-1"></i> JavaScript</span>
+                <span class="skill-badge"><i class="fab fa-bootstrap me-1"></i> Bootstrap</span>
+              </div>
+              
+              <h5>Backend</h5>
+              <div class="mb-3">
+                <span class="skill-badge"><i class="fab fa-php me-1"></i> PHP</span>
+                <span class="skill-badge"><i class="fab fa-laravel me-1"></i> Laravel</span>
+                <span class="skill-badge"><i class="fas fa-database me-1"></i> MySQL</span>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <h5>Other Technologies</h5>
+              <div class="mb-3">
+                <span class="skill-badge"><i class="fab fa-java me-1"></i> Java</span>
+                <span class="skill-badge"><i class="fas fa-database me-1"></i> Oracle</span>
+                <span class="skill-badge"><i class="fas fa-mobile-alt me-1"></i> Responsive Design</span>
+              </div>
+              
+              <h5>Tools</h5>
+              <div>
+                <span class="skill-badge"><i class="fab fa-git me-1"></i> Git</span>
+                <span class="skill-badge"><i class="fas fa-terminal me-1"></i> SVN</span>
+                <span class="skill-badge"><i class="fas fa-code-branch me-1"></i> APIs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-project-diagram me-2"></i>Projects</h2>
+          
+          <div class="card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Dairy Management System</h5>
+              <h6 class="card-subtitle mb-2 text-muted">PHP, MySQL, JavaScript</h6>
+              <p class="card-text">Milk collection & purchase management system using HTML, CSS, JavaScript, PHP, and XAMPP. Features include inventory tracking, sales reporting, and supplier management.</p>
+              <div class="progress mt-3">
+                <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Population Survey System</h5>
+              <h6 class="card-subtitle mb-2 text-muted">Visual Basic, Oracle</h6>
+              <p class="card-text">Survey application using Visual Basic & Oracle to track census data in rural and urban areas. Includes data visualization and reporting features.</p>
+              <div class="progress mt-3">
+                <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-certificate me-2"></i>Certifications</h2>
+          
+          <div class="cert-card card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Java Full Stack Developer</h5>
+              <p class="institute mb-1">Jspiders, Bangalore</p>
+              <p class="cert-date text-muted mb-2">Completed: 2022</p>
+              <p>Completed comprehensive training in Java, Spring Boot, Hibernate, Angular, and MySQL</p>
+            </div>
+          </div>
+          
+          <div class="cert-card card mb-3">
+            <div class="card-body">
+              <h5 class="card-title">PHP with Laravel Framework</h5>
+              <p class="institute mb-1">Udemy</p>
+              <p class="cert-date text-muted mb-2">Completed: 2021</p>
+              <p>Mastered PHP programming and Laravel framework including MVC architecture, Eloquent ORM, and Blade templating</p>
+            </div>
+          </div>
+          
+          <div class="cert-card card">
+            <div class="card-body">
+              <h5 class="card-title">Frontend Web Development</h5>
+              <p class="institute mb-1">Coursera</p>
+              <p class="cert-date text-muted mb-2">Completed: 2020</p>
+              <p>Specialization in HTML5, CSS3, JavaScript, and responsive web design principles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-graduation-cap me-2"></i>Education</h2>
+          
+          <div class="timeline">
+            <div class="timeline-item mb-4">
+              <div class="timeline-content p-3">
+                <h5>Master of Computer Applications (MCA)</h5>
+                <p class="text-muted mb-1">Manipal University Jaipur</p>
+                <p class="text-muted">2025 - Ongoing</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item mb-4">
+              <div class="timeline-content p-3">
+                <h5>Bachelor of Computer Applications (BCA)</h5>
+                <p class="text-muted mb-1">Sri Bhagawan Mahaveer Jain College</p>
+                <p class="text-muted">2019 - 2022 | CGPA: 8.5</p>
+              </div>
+            </div>
+            
+            <div class="timeline-item">
+              <div class="timeline-content p-3">
+                <h5>Pre-University College (PUC)</h5>
+                <p class="text-muted mb-1">Sri Chaitanya Junior College</p>
+                <p class="text-muted">2017 - 2019 | Percentage: 85%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container mt-5">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <div class="card p-4 animate-slide-up">
+          <h2 class="mb-4"><i class="fas fa-envelope me-2"></i>Contact Me</h2>
+          <form id="contactForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" class="form-control" id="name" placeholder="Enter your name" required />
+              <div class="invalid-feedback">
+                Please provide your name.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Your Email</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter your email" required />
+              <div class="invalid-feedback">
+                Please provide a valid email address.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Your Message</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Enter your message" required></textarea>
+              <div class="invalid-feedback">
+                Please enter your message.
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center p-4 bg-dark text-light">
+    <div class="container">
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/sharanreddy-r/" class="animate__animated animate__fadeIn" style="animation-delay: 0.1s"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/SharanreddyR" class="animate__animated animate__fadeIn" style="animation-delay: 0.2s"><i class="fab fa-github"></i></a>
+        <a href="https://profile.indeed.com/?hl=en_IN&co=IN&from=gnav-homepage" class="animate__animated animate__fadeIn" style="animation-delay: 0.3s"><i class="fab fa-indeed"></i></a>
+      </div>
+      <p class="mt-3 mb-0">&copy; 2025 Sharan Reddy | Portfolio</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enhanced dark mode toggle with localStorage
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const isDarkMode = document.body.classList.contains("dark-mode");
+      localStorage.setItem("darkMode", isDarkMode);
+      
+      // Update icon
+      const darkModeToggle = document.querySelector('.dark-mode-toggle i');
+      if (isDarkMode) {
+        darkModeToggle.classList.remove('fa-moon');
+        darkModeToggle.classList.add('fa-sun');
+      } else {
+        darkModeToggle.classList.remove('fa-sun');
+        darkModeToggle.classList.add('fa-moon');
+      }
+      
+      // Update mode-specific elements
+      updateModeButtons();
+      updateModeSpecificElements();
+    }
+    
+    // Update elements that need dark/light mode specific changes
+    function updateModeSpecificElements() {
+      const isDarkMode = document.body.classList.contains("dark-mode");
+      // Add any additional mode-specific updates here
+    }
+    
+    // Check for saved dark mode preference
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
+      const darkModeToggle = document.querySelector('.dark-mode-toggle i');
+      darkModeToggle.classList.remove('fa-moon');
+      darkModeToggle.classList.add('fa-sun');
+      updateModeSpecificElements();
+    }
+    
+    // Form validation
+    (function() {
+      'use strict';
+      
+      // Fetch the form we want to apply custom validation styles to
+      const form = document.getElementById('contactForm');
+      
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        } else {
+          // Form is valid - show success message
+          event.preventDefault();
+          alert('Thank you for your message! I will get back to you soon.');
+          form.reset();
+          form.classList.remove('was-validated');
+        }
+        
+        form.classList.add('was-validated');
+      }, false);
+    })();
+    
+    // Scroll animation
+    function checkVisibility() {
+      const sections = document.querySelectorAll('section');
+      
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (sectionTop < windowHeight - 100) {
+          section.classList.add('visible');
+        }
+      });
+    }
+    
+    // Initial check
+    window.addEventListener('load', checkVisibility);
+    // Check on scroll
+    window.addEventListener('scroll', checkVisibility);
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // Hide/show light/dark mode buttons
+    function updateModeButtons() {
+      const isDarkMode = document.body.classList.contains("dark-mode");
+      const lightButtons = document.querySelectorAll('.light-mode-hide');
+      const darkButtons = document.querySelectorAll('.dark-mode-hide');
+      
+      if (isDarkMode) {
+        lightButtons.forEach(btn => btn.style.display = 'none');
+        darkButtons.forEach(btn => btn.style.display = 'inline-block');
+      } else {
+        lightButtons.forEach(btn => btn.style.display = 'inline-block');
+        darkButtons.forEach(btn => btn.style.display = 'none');
+      }
+    }
+    
+    // Initialize mode buttons
+    updateModeButtons();
+  </script>
+</body>
+</html>
